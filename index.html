@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBD Treatment Plan – Ulcerative Colitis &amp; Crohn’s Disease</title>
+<style>
+  :root {
+    --blue-50:#EBF5FF; --blue-100:#DBEAFE; --blue-500:#3B82F6; --blue-600:#2563EB; --blue-700:#1D4ED8; --blue-800:#1E40AF; --blue-900:#1E3A5F;
+    --amber-50:#FFFBEB; --amber-100:#FEF3C7; --amber-500:#F59E0B; --amber-600:#D97706; --amber-700:#B45309; --amber-800:#92400E;
+    --red-50:#FEF2F2; --red-100:#FEE2E2; --red-500:#EF4444; --red-600:#DC2626; --red-700:#B91C1C; --red-800:#991B1B;
+    --teal-50:#F0FDFA; --teal-100:#CCFBF1; --teal-500:#14B8A6; --teal-600:#0D9488; --teal-700:#0F766E; --teal-800:#115E59;
+    --purple-50:#F5F3FF; --purple-100:#EDE9FE; --purple-500:#8B5CF6; --purple-600:#7C3AED; --purple-700:#6D28D9;
+    --gray-50:#F9FAFB; --gray-100:#F3F4F6; --gray-200:#E5E7EB; --gray-300:#D1D5DB; --gray-500:#6B7280;
+    --green-50:#F0FDF4; --green-100:#DCFCE7; --green-500:#22C55E; --green-600:#16A34A; --green-700:#15803D; --green-800:#166534;
+    --indigo-50:#EEF2FF; --indigo-100:#E0E7FF; --indigo-500:#6366F1; --indigo-600:#4F46E5; --indigo-700:#4338CA; --indigo-800:#3730A3;
+    --orange-50:#FFF7ED; --orange-100:#FFEDD5; --orange-500:#F97316; --orange-600:#EA580C; --orange-700:#C2410C; --orange-800:#9A3412;
+    --rose-50:#FFF1F2; --rose-100:#FFE4E6; --rose-500:#F43F5E; --rose-600:#E11D48; --rose-700:#BE123C; --rose-800:#9F1239;
+    --cyan-50:#ECFEFF; --cyan-100:#CFFAFE; --cyan-500:#06B6D4; --cyan-600:#0891B2; --cyan-700:#0E7490; --cyan-800:#155E75;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Calibri, 'Segoe UI', sans-serif; background:#F8FAFC; color:#111; line-height:1.6; }
+
+  /* Disease toggle */
+  .disease-toggle { display:flex; justify-content:center; gap:0; margin:0; background:#fff; border-bottom:1px solid var(--gray-200); position:sticky; top:0; z-index:100; }
+  .disease-btn { flex:1; max-width:480px; padding:16px 24px; font-size:16px; font-weight:700; font-family:Calibri, sans-serif; border:none; cursor:pointer; transition:all 0.25s; background:#fff; color:#111; position:relative; }
+  .disease-btn:hover { background:var(--gray-50); }
+  .disease-btn.active-uc { color:#1D4ED8; background:#EBF5FF; }
+  .disease-btn.active-uc::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#2563EB,#7C3AED); }
+  .disease-btn.active-cd { color:#15803D; background:#F0FDF4; }
+  .disease-btn.active-cd::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#16A34A,#0D9488); }
+
+  .disease-section { display:none; animation:fadeIn 0.3s ease; }
+  .disease-section.active { display:block; }
+
+  /* Headers */
+  .header-uc { background:linear-gradient(135deg, #1E3A5F 0%, #2563EB 50%, #7C3AED 100%); color:#fff; padding:36px 32px 28px; position:relative; overflow:hidden; }
+  .header-cd { background:linear-gradient(135deg, #064E3B 0%, #16A34A 50%, #0D9488 100%); color:#fff; padding:36px 32px 28px; position:relative; overflow:hidden; }
+  .header-uc::before, .header-cd::before { content:''; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,0.06); }
+  .header-uc::after, .header-cd::after { content:''; position:absolute; bottom:-40px; left:30%; width:300px; height:120px; border-radius:50%; background:rgba(255,255,255,0.04); }
+  .header-uc h1, .header-cd h1 { font-size:28px; font-weight:700; margin-bottom:6px; position:relative; z-index:1; }
+  .header-uc p, .header-cd p { font-size:15px; opacity:0.85; position:relative; z-index:1; }
+
+  .container { max-width:960px; margin:0 auto; padding:0 24px 48px; }
+
+  /* Extent bar */
+  .extent-bar { display:flex; gap:0; margin:28px 0 20px; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+  .extent-item { flex:1; padding:14px 10px; text-align:center; font-size:15px; font-weight:700; }
+  .extent-item span { display:block; font-weight:400; font-size:15px; margin-top:3px; opacity:0.8; }
+  .e1 { background:#DCFCE7; color:#15803D; } .e2 { background:#CCFBF1; color:#0F766E; }
+  .e3 { background:#DBEAFE; color:#1D4ED8; } .e4 { background:#FEF3C7; color:#92400E; }
+
+  .key-rule { border-left:4px solid; padding:14px 18px; border-radius:0 8px 8px 0; margin-bottom:24px; font-size:14px; }
+  .key-rule-uc { background:linear-gradient(90deg, #EDE9FE, #F5F3FF); border-color:var(--purple-600); color:#111; }
+  .key-rule-cd { background:linear-gradient(90deg, #F0FDF4, #ECFEFF); border-color:var(--teal-600); color:#111; }
+  .key-rule strong { font-weight:700; }
+
+  /* Tabs */
+  .tabs { display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap; }
+  .tab { padding:10px 20px; border-radius:8px; border:2px solid var(--gray-200); background:#fff; font-size:14px; font-weight:600; cursor:pointer; transition:all 0.2s; font-family:Calibri, sans-serif; color:#111; }
+  .tab:hover { border-color:var(--gray-300); background:var(--gray-50); }
+  .tab.a-blue { background:var(--blue-600); color:#fff; border-color:var(--blue-600); }
+  .tab.a-amber { background:var(--amber-600); color:#fff; border-color:var(--amber-600); }
+  .tab.a-red { background:var(--red-600); color:#fff; border-color:var(--red-600); }
+  .tab.a-teal { background:var(--teal-600); color:#fff; border-color:var(--teal-600); }
+  .tab.a-green { background:var(--green-600); color:#fff; border-color:var(--green-600); }
+  .tab.a-orange { background:var(--orange-600); color:#fff; border-color:var(--orange-600); }
+  .tab.a-rose { background:var(--rose-600); color:#fff; border-color:var(--rose-600); }
+  .tab.a-cyan { background:var(--cyan-600); color:#fff; border-color:var(--cyan-600); }
+  .tab.a-indigo { background:var(--indigo-600); color:#fff; border-color:var(--indigo-600); }
+
+  .panel { display:none; animation:fadeIn 0.3s ease; }
+  .panel.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  /* Steps */
+  .step { display:flex; gap:16px; position:relative; padding-bottom:8px; }
+  .step:last-child .step-connector { display:none; }
+  .step-indicator { display:flex; flex-direction:column; align-items:center; width:40px; min-width:40px; }
+  .step-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#fff; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,0.15); }
+  .step-connector { width:3px; flex:1; margin:4px 0; border-radius:2px; min-height:12px; }
+  .step-card { flex:1; background:#fff; border-radius:12px; padding:18px 20px; margin-bottom:12px; border:1px solid var(--gray-200); box-shadow:0 1px 4px rgba(0,0,0,0.04); transition:box-shadow 0.2s; }
+  .step-card:hover { box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+  .step-title { font-size:16px; font-weight:700; margin-bottom:6px; }
+  .step-detail { font-size:13.5px; color:#111; line-height:1.7; }
+  .step-detail strong { font-weight:700; }
+
+  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:600; margin:2px 3px 2px 0; }
+
+  /* UC color themes */
+  .theme-blue .step-dot { background:var(--blue-600); } .theme-blue .step-connector { background:var(--blue-100); } .theme-blue .step-title { color:var(--blue-800); } .theme-blue .badge { background:var(--blue-50); color:var(--blue-700); border:1px solid var(--blue-100); }
+  .theme-amber .step-dot { background:var(--amber-500); } .theme-amber .step-connector { background:var(--amber-100); } .theme-amber .step-title { color:var(--amber-800); } .theme-amber .badge { background:var(--amber-50); color:var(--amber-700); border:1px solid var(--amber-100); }
+  .theme-red .step-dot { background:var(--red-500); } .theme-red .step-connector { background:var(--red-100); } .theme-red .step-title { color:var(--red-800); } .theme-red .badge { background:var(--red-50); color:var(--red-700); border:1px solid var(--red-100); }
+  .theme-teal .step-dot { background:var(--teal-500); } .theme-teal .step-connector { background:var(--teal-100); } .theme-teal .step-title { color:var(--teal-800); } .theme-teal .badge { background:var(--teal-50); color:var(--teal-700); border:1px solid var(--teal-100); }
+
+  /* CD color themes */
+  .theme-green .step-dot { background:var(--green-600); } .theme-green .step-connector { background:var(--green-100); } .theme-green .step-title { color:var(--green-800); } .theme-green .badge { background:var(--green-50); color:var(--green-700); border:1px solid var(--green-100); }
+  .theme-orange .step-dot { background:var(--orange-500); } .theme-orange .step-connector { background:var(--orange-100); } .theme-orange .step-title { color:var(--orange-800); } .theme-orange .badge { background:var(--orange-50); color:var(--orange-700); border:1px solid var(--orange-100); }
+  .theme-rose .step-dot { background:var(--rose-500); } .theme-rose .step-connector { background:var(--rose-100); } .theme-rose .step-title { color:var(--rose-800); } .theme-rose .badge { background:var(--rose-50); color:var(--rose-700); border:1px solid var(--rose-100); }
+  .theme-cyan .step-dot { background:var(--cyan-600); } .theme-cyan .step-connector { background:var(--cyan-100); } .theme-cyan .step-title { color:var(--cyan-800); } .theme-cyan .badge { background:var(--cyan-50); color:var(--cyan-700); border:1px solid var(--cyan-100); }
+  .theme-indigo .step-dot { background:var(--indigo-500); } .theme-indigo .step-connector { background:var(--indigo-100); } .theme-indigo .step-title { color:var(--indigo-800); } .theme-indigo .badge { background:var(--indigo-50); color:var(--indigo-700); border:1px solid var(--indigo-100); }
+
+  /* Alerts & notes */
+  .alert { display:flex; gap:12px; align-items:flex-start; padding:16px 18px; border-radius:10px; margin-top:16px; font-size:13.5px; line-height:1.6; color:#111; }
+  .alert-warning { background:#FEF3C7; border:1px solid #FDE68A; }
+  .alert-info { background:var(--purple-50); border:1px solid var(--purple-100); }
+  .alert-danger { background:var(--red-50); border:1px solid var(--red-100); }
+  .alert-icon { font-size:20px; flex-shrink:0; margin-top:1px; }
+  .alert strong { font-weight:700; }
+
+  .note-box { background:var(--gray-50); border:1px solid var(--gray-200); border-radius:10px; padding:16px 18px; margin-top:16px; font-size:13px; color:#111; line-height:1.7; }
+  .note-box strong { font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- Disease Toggle -->
+<div class="disease-toggle">
+  <button class="disease-btn active-uc" onclick="switchDisease('uc')">Ulcerative Colitis</button>
+  <button class="disease-btn" onclick="switchDisease('cd')">Crohn’s Disease</button>
+</div>
+
+<!-- ========== ULCERATIVE COLITIS ========== -->
+<div id="section-uc" class="disease-section active">
+
+<div class="header-uc">
+  <div style="max-width:960px;margin:0 auto;">
+    <h1>Ulcerative Colitis Treatment Plan</h1>
+    <p style="font-size:16px;opacity:1;font-weight:600;margin-bottom:4px;position:relative;z-index:1;">Dr. Hanadi Al Shaker</p>
+    <p>Stepwise approach guided by disease extent and severity</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="extent-bar">
+    <div class="extent-item e1">Proctitis<span>Rectum only</span></div>
+    <div class="extent-item e2">Proctosigmoiditis<span>Rectum + sigmoid</span></div>
+    <div class="extent-item e3">Left-sided<span>To splenic flexure</span></div>
+    <div class="extent-item e4">Pancolitis<span>Beyond splenic flexure</span></div>
+  </div>
+  <div class="key-rule key-rule-uc"><strong>Key rule:</strong> The further up the disease extends, the more you need <strong>oral + topical combination therapy</strong>. Proctitis alone may respond to topical only; anything beyond that needs both.</div>
+
+  <div class="tabs" id="uc-tabs">
+    <button class="tab a-blue" onclick="showUC('uc-mild','blue')">Mild-to-Moderate</button>
+    <button class="tab" onclick="showUC('uc-modsev','amber')">Moderate-to-Severe</button>
+    <button class="tab" onclick="showUC('uc-asuc','red')">Acute Severe</button>
+    <button class="tab" onclick="showUC('uc-maint','teal')">Maintenance</button>
+  </div>
+
+  <!-- UC Mild -->
+  <div id="uc-mild" class="panel active">
+    <div class="steps theme-blue">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">First-line: Mesalamine</div><div class="step-detail">
+          <strong>Proctitis →</strong> Suppositories (reach 10–20 cm)<br>
+          <strong>Left-sided →</strong> Enemas (reach splenic flexure)<br>
+          <strong>Extensive →</strong> Oral once-daily 2–3 g/day; doses &gt;3 g/day for non-responders<br>
+          <strong>Combination →</strong> Topical + oral mesalamine has additive effects; preferred for extensive or left-sided disease<br><br>
+          <span class="badge">Alternative: Sulfasalazine 2–4 g/day</span><span class="badge">Preferred if arthritic symptoms</span>
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Second-line: Budesonide MMX</div><div class="step-detail">
+          <strong>Oral budesonide MMX:</strong> 9 mg/day – for patients unresponsive to optimised mesalamine<br>
+          <strong>Budesonide foam:</strong> Limited role for distal disease; reserved for mesalamine-intolerant or unresponsive patients
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div></div>
+        <div class="step-card"><div class="step-title">Third-line: Systemic Corticosteroids</div><div class="step-detail">
+          <strong>Prednisone 40–60 mg/day</strong> – for moderately active, extensive disease refractory to oral aminosalicylates<br>
+          <strong>Topical corticosteroids</strong> (foams, enemas, suppositories): Generally less effective than mesalamine; use for tenesmus or mesalamine intolerance
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UC Mod-Severe -->
+  <div id="uc-modsev" class="panel">
+    <div class="steps theme-amber">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Stepwise Oral Therapy</div><div class="step-detail">
+          Oral mesalamine → Oral budesonide MMX → Systemic corticosteroids (prednisone 40–60 mg/day)<br>
+          Escalate if unresponsive to each prior step, regardless of disease location.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Biologics – Treatment-Naïve</div><div class="step-detail">
+          <span class="badge">Infliximab + thiopurine</span><span class="badge">Vedolizumab + thiopurine</span><br><br>
+          Combining with an immunomodulator is preferred for corticosteroid-free remission.<br>
+          Vedolizumab (intravenous) is superior to adalimumab (subcutaneous) unless subcutaneous convenience outweighs this advantage.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div></div>
+        <div class="step-card"><div class="step-title">Biologics – Prior Infliximab Exposure</div><div class="step-detail">
+          <span class="badge">Ustekinumab</span><span class="badge">Ozanimod</span><span class="badge">Etrasimod</span><span class="badge">Mirikizumab</span><span class="badge">Upadacitinib</span><span class="badge">Vedolizumab</span><span class="badge">Tofacitinib</span><br><br>
+          Certolizumab is <strong>not approved</strong> for ulcerative colitis in the United States. Do <strong>not</strong> combine vedolizumab with TNF-α inhibitors.
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UC ASUC -->
+  <div id="uc-asuc" class="panel">
+    <div class="steps theme-red">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Hospitalise + Supportive Care</div><div class="step-detail">
+          <span class="badge">Bowel rest (nil per os)</span><span class="badge">Test for <em>C. difficile</em></span><span class="badge">Venous thromboembolism prophylaxis</span><br><br>
+          Oral sulfasalazine/mesalamine is <strong>not beneficial</strong> due to rapid colonic elimination. Use parenteral medications.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">First-line: Intravenous Methylprednisolone 40–60 mg/day</div><div class="step-detail">
+          Trial for <strong>3–5 days</strong> before considering surgery. Steroids increase surgical infection risk if colectomy is later needed.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div></div>
+        <div class="step-card"><div class="step-title">Rescue Therapy (Steroid Non-Responders)</div><div class="step-detail">
+          <strong>Option A – Intravenous Cyclosporine:</strong> 2–4 mg/kg/day; target 200–400 ng/mL. &gt;25% of steroid non-responders respond.<br><br>
+          <strong>Option B – Infliximab:</strong> 5 mg/kg intravenous single dose; may delay colectomy.
+        </div></div>
+      </div>
+    </div>
+    <div class="alert alert-warning"><span class="alert-icon">⚠</span><div><strong>If rescue therapy fails →</strong> Colectomy is the next step.</div></div>
+  </div>
+
+  <!-- UC Maintenance -->
+  <div id="uc-maint" class="panel">
+    <div class="steps theme-teal">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">After Mild-to-Moderate Disease</div><div class="step-detail">
+          <strong>Proctitis →</strong> Mesalamine suppositories 1 g/day (can reduce to every 3rd night)<br>
+          <strong>Extensive/left-sided →</strong> Oral aminosalicylates ≥2 g/day
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">After Moderate-to-Severe Disease</div><div class="step-detail">
+          <strong>Steroid-induced remission →</strong> Thiopurine monotherapy (azathioprine; onset 3–6 months, ~⅓ maintain remission)<br>
+          <strong>Biologic-induced remission →</strong> Continue the same biologic agent<br><br>
+          <span class="badge">TNF-α inhibitors</span><span class="badge">Ustekinumab</span><span class="badge">Ozanimod / Etrasimod</span><span class="badge">Mirikizumab</span><span class="badge">Upadacitinib / Tofacitinib</span><span class="badge">Vedolizumab</span>
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">After Acute Severe Disease</div><div class="step-detail">
+          <strong>Infliximab responders →</strong> Continue infliximab<br>
+          <strong>Cyclosporine responders →</strong> Transition to azathioprine or vedolizumab
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot" style="background:#DC2626;font-size:18px;">✕</div></div>
+        <div class="step-card" style="border:2px solid #FCA5A5;background:#FFF5F5;">
+          <div class="step-title" style="color:var(--red-700);">No Steroids for Maintenance</div><div class="step-detail">
+            Corticosteroids are <strong>ineffective</strong> for maintaining remission and carry serious long-term adverse effects.<br>
+            <strong>Budesonide MMX:</strong> May continue up to 8 weeks for moderate disease only.<br>
+            <strong>Systemic steroids:</strong> Taper over 4–12 weeks once remission is achieved.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box"><strong>Important:</strong> Once patients with moderate-to-severe disease achieve remission with a biologic or azathioprine, aminosalicylate agents should be <strong>discontinued</strong> – they have no further role.</div>
+  </div>
+</div>
+</div>
+
+<!-- ========== CROHN'S DISEASE ========== -->
+<div id="section-cd" class="disease-section">
+
+<div class="header-cd">
+  <div style="max-width:960px;margin:0 auto;">
+    <h1>Crohn’s Disease Treatment Plan</h1>
+    <p style="font-size:16px;opacity:1;font-weight:600;margin-bottom:4px;position:relative;z-index:1;">Dr. Hanadi Al Shaker</p>
+    <p>Step-up or treat-to-target approach based on severity and risk factors</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="key-rule key-rule-cd"><strong>Two approaches:</strong> Traditional <strong>“step-up”</strong> (start mild, escalate) or <strong>“treat-to-target” / “step-down”</strong> (use more effective agents earlier in severe or high-risk disease).</div>
+
+  <div class="tabs" id="cd-tabs">
+    <button class="tab a-green" onclick="showCD('cd-mild','green')">Mild-to-Moderate</button>
+    <button class="tab" onclick="showCD('cd-modsev','orange')">Moderate-to-Severe</button>
+    <button class="tab" onclick="showCD('cd-severe','rose')">Severe / Fulminant</button>
+    <button class="tab" onclick="showCD('cd-maint','cyan')">Maintenance</button>
+    <button class="tab" onclick="showCD('cd-postop','indigo')">Post-Op Prevention</button>
+  </div>
+
+  <!-- CD Mild -->
+  <div id="cd-mild" class="panel active">
+    <div class="steps theme-green">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">First-line: Budesonide (Entocort) 9 mg/day</div><div class="step-detail">
+          Preferred for <strong>ileal or right-sided (ascending colon)</strong> disease.<br>
+          Superior to placebo and mesalamine for ileal disease.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Aminosalicylates (limited role)</div><div class="step-detail">
+          <strong>Sulfasalazine:</strong> Marginal efficacy vs placebo<br>
+          <strong>Mesalamine (Pentasa):</strong> Released in small intestine; may target small intestinal inflammation<br>
+          Often used as initial therapy in <strong>low-risk</strong> patients due to favourable adverse-effect profile, despite limited effectiveness.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div></div>
+        <div class="step-card"><div class="step-title">Antibiotics (very limited role)</div><div class="step-detail">
+          <strong>Luminal Crohn’s:</strong> Little to no efficacy; not recommended<br>
+          <strong>Abscess:</strong> Broad-spectrum agents may be used<br>
+          <strong>Metronidazole:</strong> May help prevent postoperative recurrence and treat perianal fistulas (especially with infliximab)
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CD Mod-Severe -->
+  <div id="cd-modsev" class="panel">
+    <div class="steps theme-orange">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">First-line: Systemic Corticosteroids</div><div class="step-detail">
+          <strong>Oral prednisone 40–60 mg/day</strong> – for patients unresponsive to aminosalicylates<br>
+          Greater efficacy than budesonide for moderate disease but more adverse effects.<br>
+          <strong>Hospitalised:</strong> Parenteral methylprednisolone or hydrocortisone<br><br>
+          <span class="badge" style="background:var(--red-50);color:var(--red-700);border:1px solid var(--red-100);">Not effective for perianal fistulas</span>
+          <span class="badge" style="background:var(--red-50);color:var(--red-700);border:1px solid var(--red-100);">Does not induce mucosal healing</span>
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">TNF-α Inhibitors (preferred biologic)</div><div class="step-detail">
+          Preferred for biologic-naïve patients, especially with <strong>high-risk features</strong>.<br>
+          All agents have similar efficacy.<br><br>
+          <span class="badge">Infliximab</span><span class="badge">Adalimumab</span><span class="badge">Certolizumab</span><br><br>
+          <strong>Combination therapy preferred:</strong> TNF-α inhibitor + thiopurine → greater remission, steroid-free remission, mucosal healing, and reduced antibody formation.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Integrin Antagonists</div><div class="step-detail">
+          For patients who do not respond to steroids, have lost response to, or are intolerant of TNF-α inhibitors.<br><br>
+          <span class="badge">Vedolizumab – first-line alternative</span><br>
+          <span class="badge" style="background:var(--red-50);color:var(--red-700);border:1px solid var(--red-100);">Natalizumab – less preferred (progressive multifocal leukoencephalopathy risk)</span><br><br>
+          <strong>Natalizumab:</strong> Requires baseline John Cunningham virus antibody test (must be negative). Monitor every 6 months. Discontinue if positive.<br>
+          <strong>Do NOT</strong> combine integrin antagonists with TNF-α inhibitors. May combine with immunomodulators.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">4</div></div>
+        <div class="step-card"><div class="step-title">Other Biologic / Advanced Therapies</div><div class="step-detail">
+          For patients who have failed corticosteroids, immunomodulators, or TNF-α inhibitors:<br><br>
+          <span class="badge">Ustekinumab</span><span class="badge">Risankizumab</span><span class="badge">Vedolizumab</span><span class="badge">Upadacitinib</span><br><br>
+          Preferred in patients at higher risk of infections, advanced age, multiple comorbidities, or prior malignancies.
+        </div></div>
+      </div>
+    </div>
+    <div class="note-box"><strong>Immunomodulators (azathioprine, mercaptopurine, methotrexate):</strong> Not recommended as monotherapy for induction. Their role is in <strong>maintenance</strong>, reducing steroid dependency, and in combination with TNF-α inhibitors or vedolizumab.</div>
+  </div>
+
+  <!-- CD Severe/Fulminant -->
+  <div id="cd-severe" class="panel">
+    <div class="steps theme-rose">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">First-line: Parenteral Corticosteroids</div><div class="step-detail">
+          Dose equivalent to <strong>40–60 mg prednisone</strong>.<br>
+          Start once the presence of an <strong>abscess has been excluded</strong>.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Biologic Options</div><div class="step-detail">
+          <span class="badge">TNF-α inhibitors – may be used</span><br>
+          <span class="badge">Infliximab – may be considered in fulminant disease</span>
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div></div>
+        <div class="step-card"><div class="step-title">Fistulising Disease</div><div class="step-detail">
+          <strong>First-line:</strong> TNF-α inhibitors, vedolizumab, ustekinumab, or risankizumab<br>
+          <strong>Alternatives:</strong> Azathioprine and mercaptopurine
+        </div></div>
+      </div>
+    </div>
+    <div class="alert alert-danger"><span class="alert-icon">⚠</span><div><strong>No data to support</strong> cyclosporine, tacrolimus, or mycophenolate in severe/fulminant Crohn’s disease.</div></div>
+  </div>
+
+  <!-- CD Maintenance -->
+  <div id="cd-maint" class="panel">
+    <div class="steps theme-cyan">
+      <div class="step"><div class="step-indicator"><div class="step-dot">1</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">TNF-α Inhibitors (preferred)</div><div class="step-detail">
+          All TNF-α inhibitors approved for Crohn’s are viable for maintenance.<br>
+          <strong>Combination with thiopurine highly recommended</strong> to improve efficacy and reduce immunogenicity.<br>
+          <strong>Methotrexate</strong> (15–25 mg/week intramuscular or subcutaneous): Alternative to thiopurines for corticosteroid-induced remission.
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">2</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Other Biologic / Advanced Options</div><div class="step-detail">
+          Can be used for maintenance after achieving remission with the same agent:<br><br>
+          <span class="badge">Vedolizumab</span><span class="badge">Natalizumab</span><span class="badge">Risankizumab</span><span class="badge">Upadacitinib</span><span class="badge">Ustekinumab</span>
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot">3</div><div class="step-connector"></div></div>
+        <div class="step-card"><div class="step-title">Aminosalicylates (very limited role)</div><div class="step-detail">
+          <strong>Sulfasalazine:</strong> May be considered in low-risk patients with disease confined to the colon<br>
+          <strong>Mesalamine:</strong> Minimal evidence for maintenance after medically induced remission; limited role in post-surgical relapse prevention for isolated ileal resection with no risk factors
+        </div></div>
+      </div>
+      <div class="step"><div class="step-indicator"><div class="step-dot" style="background:#DC2626;font-size:18px;">✕</div></div>
+        <div class="step-card" style="border:2px solid #FCA5A5;background:#FFF5F5;">
+          <div class="step-title" style="color:var(--red-700);">No Systemic Steroids for Maintenance</div><div class="step-detail">
+            Systemic corticosteroids do <strong>not alter the long-term course</strong> and predispose patients to serious adverse effects.<br>
+            <strong>Budesonide:</strong> Maintenance use recommended <strong>only up to 4 months</strong> despite lower systemic effects.<br>
+            <strong>Metronidazole</strong> (1–2 g/day): May prevent postoperative recurrence only; not for medically induced remission.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CD Post-Op -->
+  <div id="cd-postop" class="panel">
+    <div class="steps theme-indigo">
+      <div class="step"><div class="step-indicator"><div class="step-dot">!</div></div>
+        <div class="step-card"><div class="step-title">Start TNF-α Inhibitors Within 4 Weeks of Surgery</div><div class="step-detail">
+          Recommended for <strong>high-risk patients</strong> with any of the following:<br><br>
+          <span class="badge" style="background:var(--rose-50);color:var(--rose-700);border:1px solid var(--rose-100);">Age &lt; 30 years</span>
+          <span class="badge" style="background:var(--rose-50);color:var(--rose-700);border:1px solid var(--rose-100);">Current smoker</span>
+          <span class="badge" style="background:var(--rose-50);color:var(--rose-700);border:1px solid var(--rose-100);">&gt;2 prior resections for penetrating disease</span><br><br>
+          Surgical recurrence rates are up to <strong>80%</strong>, making postoperative prevention essential.
+        </div></div>
+      </div>
+    </div>
+    <div class="alert alert-warning"><span class="alert-icon">💡</span><div><strong>Metronidazole</strong> may also be used to prevent postoperative recurrence, though it is not recommended for medically induced remission.</div></div>
+  </div>
+</div>
+</div>
+
+<script>
+function switchDisease(type) {
+  document.querySelectorAll('.disease-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.disease-btn').forEach(b => { b.className = 'disease-btn'; });
+  document.getElementById('section-' + type).classList.add('active');
+  if (type === 'uc') document.querySelectorAll('.disease-btn')[0].classList.add('active-uc');
+  else document.querySelectorAll('.disease-btn')[1].classList.add('active-cd');
+}
+function showUC(id, color) {
+  document.querySelectorAll('#section-uc .panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#uc-tabs .tab').forEach(t => t.className = 'tab');
+  document.getElementById(id).classList.add('active');
+  const ids = ['uc-mild','uc-modsev','uc-asuc','uc-maint'];
+  document.querySelectorAll('#uc-tabs .tab')[ids.indexOf(id)].classList.add('a-' + color);
+}
+function showCD(id, color) {
+  document.querySelectorAll('#section-cd .panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#cd-tabs .tab').forEach(t => t.className = 'tab');
+  document.getElementById(id).classList.add('active');
+  const ids = ['cd-mild','cd-modsev','cd-severe','cd-maint','cd-postop'];
+  document.querySelectorAll('#cd-tabs .tab')[ids.indexOf(id)].classList.add('a-' + color);
+}
+</script>
+
+</body>
+</html>
